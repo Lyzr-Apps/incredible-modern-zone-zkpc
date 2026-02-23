@@ -1,0 +1,13 @@
+{
+  "agent_name": "Voice Support Agent",
+  "agent_type": "voice",
+  "accessor": "voice",
+  "has_module_outputs": false,
+  "has_voice": true,
+  "has_knowledge_base": true,
+  "schema": {
+    "response": "string - The spoken response text to the customer",
+    "confidence": "string - Confidence level: high, medium, or low",
+    "category": "string - Query category: general, product, billing, technical, policy, or other"
+  }
+}

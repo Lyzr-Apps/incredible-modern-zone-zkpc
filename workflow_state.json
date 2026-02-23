@@ -1,0 +1,23 @@
+{
+  "agents": {
+    "chat_support_agent": {
+      "agent_id": "699c1e275b80a5af8619b6b7",
+      "name": "Chat Support Agent",
+      "type": "chat",
+      "has_knowledge_base": true,
+      "rag_id": "699c1e18e9e49857cb77d0ee"
+    },
+    "voice_support_agent": {
+      "agent_id": "699c1e37ac9e6df688570fab",
+      "name": "Voice Support Agent",
+      "type": "voice",
+      "has_knowledge_base": true,
+      "rag_id": "699c1e18e9e49857cb77d0ee",
+      "has_voice": true
+    }
+  },
+  "knowledge_base": {
+    "rag_id": "699c1e18e9e49857cb77d0ee",
+    "name": "OmniServe Business Knowledge Base"
+  }
+}

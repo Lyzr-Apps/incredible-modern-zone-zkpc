@@ -1,0 +1,86 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Customer Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "chat_agent",
+        "type": "Agent",
+        "label": "Chat Support Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699c1e275b80a5af8619b6b7",
+        "agent_config": {
+          "name": "Chat Support Agent",
+          "description": "Handles text-based customer inquiries by searching the business knowledge base and providing accurate, helpful responses in a conversational chat format",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.4,
+          "top_p": 1,
+          "has_knowledge_base": true,
+          "rag_id": "699c1e18e9e49857cb77d0ee",
+          "has_voice": false,
+          "file_output": false
+        }
+      },
+      {
+        "id": "voice_agent",
+        "type": "Agent",
+        "label": "Voice Support Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699c1e37ac9e6df688570fab",
+        "agent_config": {
+          "name": "Voice Support Agent",
+          "description": "Handles voice-based customer calls, listens to spoken queries, searches the business knowledge base, and responds with spoken answers",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.4,
+          "top_p": 1,
+          "has_knowledge_base": true,
+          "rag_id": "699c1e18e9e49857cb77d0ee",
+          "has_voice": true,
+          "voice_config": {
+            "initiator": "human",
+            "message": "",
+            "language": "English",
+            "voice": "alloy"
+          },
+          "file_output": false
+        }
+      },
+      {
+        "id": "chat_output",
+        "type": "Output",
+        "label": "Chat Response",
+        "nodeCategory": "end"
+      },
+      {
+        "id": "voice_output",
+        "type": "Output",
+        "label": "Voice Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "chat_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "voice_agent"
+      },
+      {
+        "source": "chat_agent",
+        "target": "chat_output"
+      },
+      {
+        "source": "voice_agent",
+        "target": "voice_output"
+      }
+    ]
+  }
+}
